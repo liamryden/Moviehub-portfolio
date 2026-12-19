@@ -1,5 +1,7 @@
 # MovieHub
 
+**[Try the demo](https://moviehub-watchlist-demo.amusedberet32.chatgpt.site)** · No sign-in required. Refresh to reset the sample watchlist.
+
 A movie watchlist built with Angular, TypeScript, RxJS and Angular Material. Save a film for later, leave it unrated or give it one to five stars.
 
 ![Watchlist with rated and unrated movies](docs/watchlist.png)
