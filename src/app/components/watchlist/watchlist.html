@@ -1,0 +1,114 @@
+<div class="watchlist-header">
+
+  <div>
+    <h1>My Watchlist</h1>
+    <p>{{ movies.length }} {{ movies.length === 1 ? 'movie' : 'movies' }} in your collection</p>
+  </div>
+
+  <a mat-flat-button class="add-button"
+     routerLink="/add-movie">
+    <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+    Add Movie
+  </a>
+
+</div>
+
+@if (errorMessage) {
+  <p class="error">{{ errorMessage }}</p>
+}
+
+@if (isLoading) {
+
+  <div class="loading-state">
+    <p>Loading your movies...</p>
+  </div>
+
+} @else if (movies.length === 0 && !errorMessage) {
+
+  <mat-card class="empty-state">
+
+    <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18v11H3zM3 9L2 5l18-3 1 4zM7 5l3 3m4-4 3 3"/></svg>
+
+    <h2>Your watchlist is empty</h2>
+
+    <p>Add a movie to get started.</p>
+
+    <a mat-flat-button class="add-button"
+       routerLink="/add-movie">
+      Add Movie
+    </a>
+
+  </mat-card>
+
+} @else {
+
+  <div class="movie-grid">
+
+    @for (movie of movies; track movie.id) {
+
+      <mat-card class="movie-card">
+        @if (movie.posterUrl) {
+          <img
+            class="movie-poster"
+            [src]="movie.posterUrl"
+            [alt]="movie.title"
+            loading="lazy"
+          >
+        }
+
+        <div class="card-top">
+
+          @if (!movie.posterUrl) {
+            <div class="movie-icon">
+              <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18v11H3zM3 9L2 5l18-3 1 4zM7 5l3 3m4-4 3 3"/></svg>
+            </div>
+          }
+
+          <button mat-icon-button
+                  class="delete-button"
+                  aria-label="Delete movie"
+                  (click)="deleteMovie(movie.id!)">
+            <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M9 6V3h6v3m-10 0 1 15h12l1-15M10 10v7m4-7v7"/></svg>
+          </button>
+
+        </div>
+
+        <h2>{{ movie.title }}</h2>
+
+        <p class="movie-info">
+          {{ movie.year }} · {{ movie.genre }}
+        </p>
+
+        <div class="rating">
+
+          <div class="stars">
+
+            @for (star of [1, 2, 3, 4, 5]; track star) {
+
+              <button mat-icon-button
+                      class="star"
+                      [class.filled]="star <= movie.rating"
+                      [attr.aria-label]="'Rate ' + star + ' out of 5'"
+                      (click)="rateMovie(movie.id!, star)">
+                ★
+              </button>
+
+            }
+
+          </div>
+
+          <span>
+            {{ movie.rating === 0
+            ? 'Not rated'
+            : movie.rating + '/5' }}
+          </span>
+
+        </div>
+
+      </mat-card>
+
+    }
+
+  </div>
+
+}

@@ -1,0 +1,51 @@
+<mat-card class="register-card">
+
+  <mat-card-header>
+    <mat-card-title>Register</mat-card-title>
+  </mat-card-header>
+
+  <mat-card-content>
+
+    <form (ngSubmit)="register()" #registerForm="ngForm">
+
+      <mat-form-field appearance="outline">
+        <mat-label>Email</mat-label>
+        <input matInput
+               type="email"
+               name="email"
+               [(ngModel)]="email"
+               required
+               email>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Password</mat-label>
+        <input matInput
+               type="password"
+               name="password"
+               [(ngModel)]="password"
+               required
+               minlength="6">
+        <mat-hint>At least 6 characters</mat-hint>
+      </mat-form-field>
+
+      @if (errorMessage) {
+        <p class="error">{{ errorMessage }}</p>
+      }
+
+      <button mat-flat-button
+              type="submit"
+              [disabled]="registerForm.invalid">
+        Create account
+      </button>
+
+    </form>
+
+    <p>
+      Already have an account?
+      <a routerLink="/login">Login here</a>
+    </p>
+
+  </mat-card-content>
+
+</mat-card>

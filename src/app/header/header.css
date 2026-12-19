@@ -1,0 +1,67 @@
+.navbar {
+  background: var(--background);
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 5%;
+  min-height: 80px;
+  height: auto;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 28px;
+  font-weight: bold;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.logo mat-icon {
+  color: #3B82F6;
+  font-size: 34px;
+  width: 34px;
+  height: 34px;
+}
+
+.accent {
+  color: #3B82F6;
+}
+
+.spacer {
+  flex: 1;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+nav a,
+nav button {
+  color: var(--text);
+  border-radius: 8px;
+}
+
+nav .active {
+  background-color: #1E3A5F;
+  color: #60A5FA;
+}
+
+nav a:hover,
+nav button:hover {
+  background-color: var(--surface);
+}
+nav .register-button {
+  background-color: var(--primary);
+  color: white;
+}
+
+nav .register-button:hover {
+  background-color: var(--primary-hover);
+  color: white;
+}

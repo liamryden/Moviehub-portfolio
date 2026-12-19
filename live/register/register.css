@@ -1,0 +1,50 @@
+.register-card {
+  max-width: 420px;
+  margin: 50px auto;
+  padding: 25px;
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: none;
+}
+
+mat-card-title {
+  font-size: 28px;
+  font-weight: bold;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+button {
+  background-color: var(--primary);
+  color: white;
+  border-radius: 8px;
+  height: 46px;
+}
+
+button:disabled {
+  opacity: 0.5;
+}
+
+button:not(:disabled):hover {
+  background-color: var(--primary-hover);
+}
+
+p {
+  margin-top: 20px;
+  color: var(--muted);
+}
+
+a {
+  color: #60A5FA;
+}
+
+.error {
+  color: var(--error);
+}

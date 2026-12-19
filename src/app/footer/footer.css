@@ -1,0 +1,48 @@
+.footer-toolbar {
+  background-color: var(--background);
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  height: auto;
+  min-height: 70px;
+  padding: 20px;
+  font-size: 14px;
+}
+
+.footer-logo {
+  color: var(--text);
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.accent {
+  color: #3B82F6;
+}
+
+.separator {
+  color: var(--border);
+}
+.credits {
+  background-color: var(--background);
+  text-align: center;
+  padding: 0 20px 20px;
+}
+
+.credits h3 {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.credits img {
+  width: 85px;
+  height: auto;
+}
+
+.credits p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}

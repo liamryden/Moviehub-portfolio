@@ -1,0 +1,155 @@
+<h1>Add Movie</h1>
+
+<p class="description">
+  {{ tmdbService.hint }}
+</p>
+
+<div class="search-section">
+
+  <h2>Search for a movie</h2>
+
+  <div class="search-bar">
+
+    <mat-form-field appearance="outline">
+      <mat-label>Movie title</mat-label>
+
+      <input
+        matInput
+        [(ngModel)]="searchQuery"
+        (keyup.enter)="searchMovies()"
+        placeholder="Search for a movie..."
+      >
+    </mat-form-field>
+
+    <button
+      mat-flat-button
+      type="button"
+      (click)="searchMovies()"
+      [disabled]="!searchQuery.trim() || isLoading"
+    >
+      {{ isLoading ? 'Searching...' : 'Search' }}
+    </button>
+
+  </div>
+
+  @if (searchMessage) {
+    <p class="description">{{ searchMessage }}</p>
+  }
+
+  <div class="search-results">
+
+    @for (movie of searchResults; track movie.id) {
+
+      <div class="search-result">
+
+        @if (movie.poster_path) {
+          <img
+            [src]="tmdbService.getPosterUrl(movie.poster_path)"
+            [alt]="movie.title"
+            loading="lazy"
+          >
+        }
+
+        <div class="result-info">
+
+          <h3>{{ movie.title }}</h3>
+
+          <p>
+            {{ movie.release_date
+            ? movie.release_date.substring(0, 4)
+            : 'Unknown year' }}
+          </p>
+
+          <button
+            mat-flat-button
+            type="button"
+            (click)="selectMovie(movie)"
+          >
+            Select Movie
+          </button>
+
+        </div>
+
+      </div>
+
+    }
+
+  </div>
+
+</div>
+
+<h2>Movie details</h2>
+
+<form #movieForm="ngForm" (ngSubmit)="saveMovie()" novalidate>
+
+  @if (posterUrl) {
+    <img
+      class="selected-poster"
+      [src]="posterUrl"
+      [alt]="title"
+    >
+  }
+
+  <mat-form-field appearance="outline">
+
+    <mat-label>Movie title</mat-label>
+
+    <input
+      matInput
+      type="text"
+      name="title"
+      [(ngModel)]="title"
+      (ngModelChange)="posterUrl = ''"
+      required
+    >
+
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+
+    <mat-label>Release year</mat-label>
+
+    <input
+      matInput
+      type="number"
+      name="year"
+      [(ngModel)]="year"
+      min="1888"
+      required
+    >
+
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+
+    <mat-label>Genre</mat-label>
+
+    <mat-select
+      name="genre"
+      [(ngModel)]="genre"
+      required
+    >
+
+      @for (item of genres; track item) {
+        <mat-option [value]="item">
+          {{ item }}
+        </mat-option>
+      }
+
+    </mat-select>
+
+  </mat-form-field>
+
+  @if (errorMessage) {
+    <p class="error">{{ errorMessage }}</p>
+  }
+
+  <button
+    mat-flat-button
+    type="submit"
+    [disabled]="movieForm.invalid || isSaving"
+  >
+    {{ isSaving ? 'Saving...' : 'Add Movie' }}
+  </button>
+
+</form>
