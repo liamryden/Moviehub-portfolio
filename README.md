@@ -4,6 +4,12 @@
 
 A movie watchlist built with Angular, TypeScript, RxJS and Angular Material. Save a film for later, leave it unrated or give it one to five stars.
 
+### Movie search and posters
+
+In the original project, we used [The Movie Database (TMDB) API](https://developer.themoviedb.org/) to search for films by title. Selecting a result automatically filled in the title, release year and genre. When a poster was available, MovieHub loaded it from TMDB and displayed it on the film’s watchlist card.
+
+You can still try [the TMDB integration](live/tmdb.service.ts) in Live mode with your own TMDB read token. **The public demo runs offline**, so it searches two sample titles and shows a movie icon in place of each poster.
+
 ![Watchlist with rated and unrated movies](docs/watchlist.png)
 
 ## Two ways to run MovieHub
